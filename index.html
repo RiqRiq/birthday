@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAI DEA</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      background: #fff0f5;
+    }
+
+    .bg_heart {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ff4d6d;
+      font-size: 2em;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      width: 80%;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    #loveForm {
+      display: none;
+      position: fixed;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 2000;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    #loveForm h3 {
+      color: #ff4d6d;
+      margin-bottom: 15px;
+    }
+
+    #loveForm input,
+    #loveForm textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+
+    #loveForm button {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    #loveForm button:hover {
+      background-color: #ff3357;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .message { font-size: 1.5em; padding: 10px; }
+    }
+
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .message { font-size: 2em; padding: 15px; }
+    }
+
+    @media (min-width: 1025px) {
+      .message { font-size: 3em; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg_heart" id="bg">
+    <div class="message" id="message">Tap di kanan buat lanjut, dikiri buat balik</div>
+  </div>
+
+  <form id="loveForm" action="https://formspree.io/f/xldwaobp" method="POST">
+    <h3>nih kalo mau nulis sesuatu buat aku</h3>
+    <input type="text" name="nama" placeholder="namamu masih dea kan?" required>
+    <textarea name="pesan" placeholder="sini woy, jangan singkat-singkat lah ya" required></textarea>
+    <button type="submit">Kirim</button>
+  </form>
+
+  <script>
+    const messages = [
+      "hai dea",
+      "SELAMAT ULANG TAHUUUUUNN",
+      "maaf gabisa nemenin disana",
+      "tapi kan ada <i>temenmu</i> disana ",
+      "mau minta hadiah apa niiih",
+      "mau minta maap juga aku ini",
+      "soal yang kemaren, tiba-tiba menghilang",
+      "kan udah tau lah yaa",
+      "maap yaaa.....",
+      "semoga <b><i>bahagia selalu</i></b> ya ✨"
+    ];
+
+    let currentMessage = -1;
+    const messageEl = document.getElementById("message");
+    const formEl = document.getElementById("loveForm");
+    const bg = document.getElementById("bg");
+
+    function showMessage(index) {
+      if (index >= 0 && index < messages.length) {
+        messageEl.innerHTML = messages[index];
+        messageEl.style.display = "block";
+        formEl.style.display = "none";
+      } else if (index >= messages.length) {
+        messageEl.style.display = "none";
+        formEl.style.display = "block";
+      }
+    }
+
+    bg.addEventListener("click", function(event) {
+      const clickX = event.clientX;
+      const screenWidth = window.innerWidth;
+
+      if (clickX > screenWidth / 2) {
+        currentMessage++;
+      } else {
+        currentMessage--;
+      }
+
+      if (currentMessage < 0) currentMessage = 0;
+      showMessage(currentMessage);
+    });
+
+    showMessage(currentMessage);
+  </script>
+</body>
+</html>
